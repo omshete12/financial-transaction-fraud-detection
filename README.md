@@ -1,483 +1,279 @@
-<div align="center">
+<div align="center">🔍 Financial Transaction Fraud Detection
+Detecting suspicious mobile-money transactions with Machine Learning
+<p>
+  <a href="https://financial-transaction-fraud-detection-ml.streamlit.app/">
+    <img src="https://img.shields.io/badge/🚀_Live_Demo-Open_App-FF4B4B?style=for-the-badge" alt="Live Demo">
+  </a>
+  <a href="https://github.com/omshete12/Financial-Transaction-Fraud-Detection">
+    <img src="https://img.shields.io/badge/GitHub-View_Repository-181717?style=for-the-badge&logo=github" alt="GitHub Repository">
+  </a>
+</p><p>
+  <img src="https://img.shields.io/badge/Python-3.x-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/Scikit--learn-ML-F7931E?style=flat-square&logo=scikitlearn&logoColor=white" alt="Scikit-learn">
+  <img src="https://img.shields.io/badge/XGBoost-Classifier-189B64?style=flat-square" alt="XGBoost">
+  <img src="https://img.shields.io/badge/Streamlit-Web_App-FF4B4B?style=flat-square&logo=streamlit&logoColor=white" alt="Streamlit">
+  <img src="https://img.shields.io/badge/Status-Deployed-success?style=flat-square" alt="Deployed">
+</p>An end-to-end machine learning project exploring imbalanced classification, transaction-pattern analysis, chronological validation, and an interactive fraud-prediction application.
+</div>🧭 Project at a glance
+	
+Problem	Identify potentially fraudulent financial transactions
+Dataset	Synthetic PaySim mobile-money transactions
+Rows analysed	6,362,620
+Fraud cases	8,213 (approximately 0.129%)
+Selected model	XGBoost
+Evaluation approach	Stratified random split + chronological validation
+Interface	Streamlit web application
+Deployment	Streamlit Community Cloud
 
-# 🔍 Financial Transaction Fraud Detection
 
-### Machine Learning | Imbalanced Classification | XGBoost | Streamlit
+Try the application: Open the live fraud detection app
+Explore the code: View the GitHub repository
 
-A machine learning project that identifies potentially fraudulent financial transactions using the PaySim synthetic mobile-money transaction dataset.
+📌 1. Problem statement
+Financial transaction fraud detection is a binary classification problem in which a model attempts to distinguish legitimate transactions from fraudulent ones.
 
-<br>
-
-![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Machine Learning](https://img.shields.io/badge/Machine%20Learning-Classification-orange?style=for-the-badge)
-![XGBoost](https://img.shields.io/badge/XGBoost-Model-189B64?style=for-the-badge)
-![Streamlit](https://img.shields.io/badge/Streamlit-Web%20App-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
-![Status](https://img.shields.io/badge/Status-Completed-success?style=for-the-badge)
-
-**[Explore the Repository](#-project-structure) · [Model Results](#-model-performance) · [Run the Application](#-run-the-application)**
-
-</div>
-
----
-
-## 📌 1. Project Overview
-
-Financial fraud detection is an important application of machine learning in the financial services industry.
-
-Traditional transaction monitoring systems often struggle to identify suspicious activities because fraudulent transactions represent only a very small proportion of total transactions.
-
-This project develops a machine learning-based classification system to distinguish between:
-
-- **Legitimate Transactions (0)**
-- **Fraudulent Transactions (1)**
-
-The project explores multiple classification algorithms, addresses severe class imbalance, evaluates model performance using different validation strategies, and integrates the selected model into an interactive Streamlit application.
-
-### 🎯 Project Objectives
-
-- Explore and understand financial transaction data.
-- Identify patterns associated with fraudulent transactions.
-- Perform data preprocessing and feature engineering.
-- Handle highly imbalanced classification data.
-- Train and compare multiple machine learning algorithms.
-- Evaluate model generalisation using chronological validation.
-- Develop an interactive fraud detection application.
-
----
-
-## 🏗️ 2. Project Architecture
-
-The project follows a machine learning workflow from raw data to an interactive prediction application.
-
+A central challenge is class imbalance: fraudulent transactions make up only a tiny fraction of the dataset. A model can achieve high overall accuracy while failing to identify most fraud cases. Therefore, this project evaluates fraud-class precision, recall, and F1-score, rather than relying on accuracy alone.
+Project objectives
+- Explore transaction-level data and identify patterns associated with fraud.
+- Prepare features for machine learning.
+- Investigate the effect of severe class imbalance.
+- Train and compare multiple classification approaches.
+- Evaluate performance using both random and chronological validation.
+- Package the selected model in an interactive Streamlit application.
+🏗️ 2. End-to-end workflow
 ```mermaid
 flowchart TD
-    A["PaySim Dataset"] --> B["Exploratory Data Analysis"]
-    B --> C["Data Preprocessing"]
-    C --> D["Feature Engineering"]
-    D --> E["Train-Test Split"]
-    E --> F["Model Training"]
-    F --> G["Model Evaluation"]
-    G --> H["Chronological Validation"]
-    H --> I["XGBoost Model"]
-    I --> J["Model Serialization"]
-    J --> K["Joblib"]
-    K --> L["Streamlit Application"]
-    L --> M["Fraud Prediction"]
+    A["PaySim dataset"] --> B["Exploratory data analysis"]
+    B --> C["Feature selection and preprocessing"]
+    C --> D["Feature engineering"]
+    D --> E["Model training"]
+    E --> F["Random-split evaluation"]
+    F --> G["Chronological validation"]
+    G --> H["Select XGBoost candidate"]
+    H --> I["Save model with Joblib"]
+    I --> J["Streamlit application"]
+    J --> K["Transaction input and prediction"]
 ```
+Workflow summary
+Stage	Work performed
+Data loading	Loaded the dataset from Hugging Face
+EDA	Inspected class distribution, transaction types, amounts, and balance patterns
+Preprocessing	Selected modelling columns and encoded transaction type
+Feature engineering	Derived a repeating 24-step cycle feature from step
+Modelling	Compared Logistic Regression, balanced Logistic Regression, Random Forest, and XGBoost
+Evaluation	Examined precision, recall, F1-score, and confusion matrices
+Validation	Tested on later transaction steps
+Application	Integrated the saved XGBoost model into Streamlit
 
-### Workflow
 
-| Stage | Description |
-|---|---|
-| Data Collection | Load the PaySim dataset |
-| EDA | Explore transaction patterns and fraud distribution |
-| Preprocessing | Select relevant features and encode categorical variables |
-| Feature Engineering | Derive transaction hour from the step column |
-| Model Training | Train four classification approaches |
-| Evaluation | Compare precision, recall and F1-score |
-| Validation | Test models on later transaction periods |
-| Deployment | Integrate XGBoost with Streamlit |
+📊 3. Dataset
+Dataset: AMLGraphX-PaySim on Hugging Face
 
----
+The dataset contains synthetic mobile-money transactions. It is useful for experimentation and learning, but it is not a substitute for real banking transaction data.
+Dataset profile
+Metric	Value
+Total transactions	6,362,620
+Original columns	11
+Legitimate transactions	6,354,407
+Fraudulent transactions	8,213
+Legitimate share	99.871%
+Fraud share	0.129%
 
-## 📊 3. Dataset Information
 
-**Dataset:** AMLGraphX-PaySim
-
-**Source:** [Hugging Face – LordNR/AMLGraphX-Paysim](https://huggingface.co/datasets/LordNR/AMLGraphX-Paysim)
-
-The project uses the PaySim synthetic mobile-money transaction dataset.
-
-### Dataset Statistics
-
-| Property | Value |
-|---|---:|
-| Total Transactions | 6,362,620 |
-| Total Features | 11 |
-| Legitimate Transactions | 6,354,407 |
-| Fraudulent Transactions | 8,213 |
-| Fraud Percentage | 0.129% |
-| Legitimate Percentage | 99.871% |
-
-### Transaction Types
-
-The dataset contains five transaction categories:
-
+Class distribution
+```mermaid
+pie showData
+    title Transaction class distribution
+    "Legitimate — 99.871%" : 6354407
+    "Fraud — 0.129%" : 8213
+```
+Transaction categories
 - CASH_IN
 - CASH_OUT
 - DEBIT
 - PAYMENT
 - TRANSFER
-
-### Target Variable
-
-The target column is `isFraud`.
-
-| Value | Meaning |
-|---|---|
-| 0 | Legitimate transaction |
-| 1 | Fraudulent transaction |
-
-### Class Distribution
-
-Fraudulent transactions represent approximately 0.13% of the dataset.
-
-This creates a severe class imbalance, making accuracy alone an unsuitable measure of model performance.
-
----
-
-## 🔎 4. Exploratory Data Analysis
-
-The following areas were investigated:
-
-- Dataset dimensions and data types.
-- Missing values and duplicate records.
-- Fraudulent versus legitimate transaction distribution.
-- Transaction type distribution.
-- Fraud percentage across transaction types.
-- Transaction amount distribution.
-- Transaction amount comparison by fraud class.
-- Balance-related patterns.
-
-### Key Findings
-
-1. Fraudulent transactions represent a very small proportion of all transactions.
-2. Fraud cases in this dataset occur in CASH_OUT and TRANSFER transactions.
-3. Fraudulent transactions have a substantially higher average transaction amount than legitimate transactions.
-4. Transaction type and amount provide useful information for classification.
-5. The severe class imbalance requires evaluation beyond accuracy.
-
----
-
-## ⚙️ 5. Data Preprocessing & Feature Engineering
-
-The following preprocessing operations were performed.
-
-### Feature Selection
-
-The following features were selected for the initial modelling experiments:
-
-- `step`
-- `type`
-- `amount`
-- `isFraud`
-
-Raw transaction identifiers and the existing fraud flag were excluded from the initial feature set.
-
-### Feature Engineering
-
-A new feature called `hour` was derived from the transaction step.
-
-```python
+EDA observations
+- Fraud represents approximately 0.13% of all records.
+- Fraud cases in this dataset occur in CASH_OUT and TRANSFER transactions.
+- Fraudulent transactions have a higher average transaction amount than legitimate transactions.
+- The class imbalance makes accuracy alone an inadequate evaluation metric.
+⚙️ 4. Preprocessing and feature engineering
+The modelling dataset was built from the following initial columns:
+- step
+- type
+- amount
+- isFraud (target)
+Raw transaction identifiers were excluded because they are high-cardinality identifiers. The existing isFlaggedFraud field was also excluded from the model input.
+Derived feature
+A feature named hour was created from step:
 df_model["hour"] = df_model["step"] % 24
-```
-
-This represents the transaction's position within a repeating 24-step cycle.
-
-### Categorical Encoding
-
-One-hot encoding was applied to the transaction type column.
-
-```python
+This is a repeating 24-step-cycle feature. It should not be interpreted as a verified real-world clock hour.
+Categorical encoding
+The transaction type was one-hot encoded:
 df_model = pd.get_dummies(
     df_model,
     columns=["type"],
     dtype=int
 )
-```
+Final model inputs
+Feature	Meaning
+step	Transaction time-step index
+amount	Transaction amount
+hour	Derived 24-step-cycle feature
+type_CASH_IN	CASH_IN indicator
+type_CASH_OUT	CASH_OUT indicator
+type_DEBIT	DEBIT indicator
+type_PAYMENT	PAYMENT indicator
+type_TRANSFER	TRANSFER indicator
 
-### Final Model Features
 
-The model uses eight input features:
+Target: isFraud — 0 for legitimate and 1 for fraudulent.
+🤖 5. Models evaluated
+Model	Role in the experiments
+Logistic Regression	Baseline classifier
+Balanced Logistic Regression	Tests class weighting
+Random Forest	Tree-based ensemble
+XGBoost	Gradient-boosted tree model
 
-| Feature | Description |
-|---|---|
-| step | Transaction time step |
-| amount | Transaction amount |
-| hour | Derived time-cycle feature |
-| type_CASH_IN | CASH_IN indicator |
-| type_CASH_OUT | CASH_OUT indicator |
-| type_DEBIT | DEBIT indicator |
-| type_PAYMENT | PAYMENT indicator |
-| type_TRANSFER | TRANSFER indicator |
 
-**Target:** `isFraud`
+Class weighting was investigated to address the minority fraud class. The balanced Logistic Regression and Random Forest experiments used class_weight="balanced".
+📈 6. Model evaluation
+Because the target is highly imbalanced, the metrics below refer to the fraud class (class 1).
+Experiment A — Stratified random 80:20 split
+Model	Precision	Recall	F1-score
+Logistic Regression	8%	0.24%	0.48%
+Balanced Logistic Regression	0.61%	85.5%	1.2%
+Random Forest	74%	45.3%	56%
+XGBoost	86%	35.1%	50%
 
----
 
-## 🤖 6. Machine Learning Models
+Observation: Random Forest achieved the highest fraud-class F1-score in the random-split experiments. XGBoost had higher precision. Balanced Logistic Regression achieved high recall but generated a very large number of false positives.
+Experiment B — Chronological validation
+To test on later transactions, the data was split by step:
+Partition	Step range	Transactions
+Training	1–594	6,239,040
+Testing	595–743	123,580
 
-Four classification approaches were investigated.
 
-| Algorithm | Purpose |
-|---|---|
-| Logistic Regression | Baseline classification model |
-| Balanced Logistic Regression | Investigate class weighting |
-| Random Forest | Ensemble-based classification |
-| XGBoost | Gradient-boosted tree classification |
+The chronological test set contained 1,654 fraudulent transactions.
+Model	Fraud precision	Fraud recall	Fraud F1-score
+Random Forest	85.15%	20.80%	33.45%
+XGBoost	75.00%	27.39%	40.15%
 
-### Handling Class Imbalance
 
-The dataset contains significantly fewer fraudulent transactions than legitimate transactions.
+Chronological confusion matrix — XGBoost
+	Predicted legitimate	Predicted fraud
+Actual legitimate	121,775	151
+Actual fraud	1,201	453
 
-`class_weight="balanced"` was used in the balanced Logistic Regression and Random Forest experiments.
-
-This increases the relative importance of the minority class during model training.
-
----
-
-## 📈 7. Model Performance
-
-Because the dataset is highly imbalanced, model evaluation focuses on fraud-class precision, recall and F1-score.
-
-### Experiment 1: Random Train-Test Split
-
-The initial models were evaluated using a stratified random 80:20 split.
-
-| Model | Fraud Precision | Fraud Recall | Fraud F1-score |
-|---|---:|---:|---:|
-| Logistic Regression | 8% | 0.24% | 0.48% |
-| Balanced Logistic Regression | 0.61% | 85.5% | 1.2% |
-| Random Forest | 74% | 45.3% | 56% |
-| XGBoost | 86% | 35.1% | 50% |
-
-**Observation:**
-
-Random Forest achieved the highest fraud-class F1-score in the initial random-split experiments, while XGBoost achieved higher precision.
-
-Balanced Logistic Regression achieved high recall but produced a very large number of false positives.
-
-### Experiment 2: Chronological Validation
-
-A chronological split was subsequently introduced to evaluate performance on later transactions.
-
-| Dataset | Step Range | Transactions |
-|---|---|---:|
-| Training | 1–594 | 6,239,040 |
-| Testing | 595–743 | 123,580 |
-
-The test dataset contained 1,654 fraudulent transactions.
-
-This approach provides a more realistic evaluation scenario than randomly distributing transactions across training and testing sets.
-
-### Chronological Model Comparison
-
-| Model | Fraud Precision | Fraud Recall | Fraud F1-score |
-|---|---:|---:|---:|
-| Random Forest | 85% | 20.8% | 33% |
-| XGBoost | 75% | 27.4% | 40% |
-
-### Confusion Matrix: Random Forest
-
-| | Predicted Legitimate | Predicted Fraud |
-|---|---:|---:|
-| Actual Legitimate | 121,866 | 60 |
-| Actual Fraud | 1,310 | 344 |
-
-### Confusion Matrix: XGBoost
-
-| | Predicted Legitimate | Predicted Fraud |
-|---|---:|---:|
-| Actual Legitimate | 121,775 | 151 |
-| Actual Fraud | 1,201 | 453 |
-
-### Model Selection
-
-XGBoost was selected as the leading candidate for the Streamlit application because it achieved a higher fraud-class F1-score and recall in chronological validation.
-
-However, its recall was approximately 27.4%, meaning it detected only 453 of the 1,654 fraudulent transactions in the test set.
-
-This limitation is important and should not be overlooked.
-
----
-
-## 🖥️ 8. Streamlit Application
-
-An interactive web application was developed using Streamlit.
-
-The application allows users to enter:
-
-- Transaction amount.
-- Transaction step.
-- Transaction type.
-
-The trained XGBoost model processes the inputs and returns a classification.
-
-### Application Workflow
 
 ```mermaid
+flowchart LR
+    A["Chronological test set<br/>123,580 transactions"] --> B["XGBoost predictions"]
+    B --> C["453 fraud cases detected"]
+    B --> D["1,201 fraud cases missed"]
+    B --> E["151 legitimate cases flagged"]
+    B --> F["121,775 legitimate cases correctly classified"]
+```
+Model selection and interpretation
+XGBoost was selected as the leading candidate for the demonstration application because it achieved higher fraud recall and F1-score than Random Forest in chronological validation.
+
+However, its chronological recall was only 27.39%: it detected 453 out of 1,654 fraud cases and missed 1,201. This is a material limitation, not a result to hide. The model is not suitable for real financial decision-making.
+🖥️ 7. Interactive Streamlit application
+The trained model is integrated into a Streamlit application.
+Application capabilities
+- Enter a transaction amount.
+- Enter a transaction step.
+- Select a transaction type.
+- Receive a model classification.
+- View an estimated fraud probability.
+- Explore dataset-level transaction analytics.
+- Review model evaluation results and project limitations.
+Prediction flow
+```mermaid
 flowchart TD
-    A["User Opens Application"] --> B["Enter Transaction Details"]
-    B --> C["Select Transaction Type"]
-    C --> D["Feature Transformation"]
-    D --> E["Load Trained XGBoost Model"]
-    E --> F["Generate Prediction"]
-    F --> G{"Prediction"}
-    G -->|0| H["Legitimate Transaction"]
-    G -->|1| I["Potential Fraud Detected"]
+    A["User enters transaction details"] --> B["Build model input features"]
+    B --> C["Load saved XGBoost model"]
+    C --> D["Generate prediction"]
+    D --> E{"Predicted class"}
+    E -->|"0"| F["Legitimate"]
+    E -->|"1"| G["Potential fraud"]
 ```
+<div align="center">🚀 Launch the live application
 
-### Application Preview
+</div>Application screenshot
+Add a screenshot of the deployed application to images/streamlit-preview.png, then the preview below will render:
+![Streamlit application preview](images/streamlit-preview.png)
+🧰 8. Technology stack
+Technology	Usage
+Python	Core programming language
+Pandas and NumPy	Data manipulation and numerical operations
+Matplotlib and Seaborn	Exploratory data visualisation
+Scikit-learn	Preprocessing, model training, and evaluation
+XGBoost	Selected classification model
+Hugging Face Datasets	Dataset loading
+Joblib	Saving and loading the trained model
+Streamlit	Interactive web application
+Plotly	Interactive application charts
+Jupyter Notebook	Experimentation and analysis
+GitHub	Source-code hosting and version control
 
-<!-- Add a screenshot of your running Streamlit application here -->
 
-![Streamlit Application Preview](images/streamlit-preview.png)
-
-*Replace this image path with an actual application screenshot after adding it to the repository.*
-
----
-
-## 💻 9. Technology Stack
-
-| Technology | Application |
-|---|---|
-| Python | Core programming language |
-| Pandas | Data manipulation |
-| NumPy | Numerical operations |
-| Matplotlib | Data visualisation |
-| Seaborn | Statistical visualisation |
-| Scikit-learn | Preprocessing and model evaluation |
-| XGBoost | Gradient boosting classifier |
-| Hugging Face Datasets | Dataset loading |
-| Joblib | Model serialization |
-| Streamlit | Interactive web application |
-| Jupyter Notebook | Development environment |
-| GitHub | Version control and project hosting |
-
----
-
-## 📁 10. Project Structure
-
-```text
-Financial-Fraud-Detection/
+📁 9. Repository structure
+Financial-Transaction-Fraud-Detection/
 │
-├── Fraud_Detection.ipynb
-│
-├── app.py
-│
-├── fraud_detection_model.pkl
-│
-├── requirements.txt
-│
-├── README.md
-│
+├── Fraud_Detection.ipynb       # EDA, preprocessing, modelling and evaluation
+├── app.py                      # Streamlit application
+├── fraud_detection_model.pkl   # Saved XGBoost model
+├── requirements.txt            # Python dependencies
+├── README.md                   # Project documentation
 └── images/
-    └── streamlit-preview.png
-```
-
----
-
-## 🚀 11. Run the Application
-
-### Prerequisites
-
+    └── streamlit-preview.png   # Optional application screenshot
+🚀 10. Run locally
+Requirements
 - Python 3.x
 - pip
 - Git
-
-### Step 1: Clone the Repository
-
-```bash
-git clone https://github.com/YOUR_USERNAME/Financial-Transaction-Fraud-Detection.git
-```
-
-### Step 2: Navigate to the Project Directory
-
-```bash
+1. Clone the repository
+git clone https://github.com/omshete12/Financial-Transaction-Fraud-Detection.git
+2. Open the project directory
 cd Financial-Transaction-Fraud-Detection
-```
-
-### Step 3: Install Dependencies
-
-```bash
+3. Install dependencies
 pip install -r requirements.txt
-```
-
-### Step 4: Launch Streamlit
-
-```bash
+4. Run the application
 streamlit run app.py
-```
-
-### Step 5: Open the Application
-
-Visit:
-
-```text
+5. Open in your browser
 http://localhost:8501
-```
-
----
-
-## ⚠️ 12. Limitations
-
-This project has several limitations that should be considered when interpreting its results.
-
-**1. Synthetic Dataset**
-
-PaySim is a synthetic transaction dataset. Model performance on this dataset does not establish performance on real-world banking transactions.
-
-**2. Class Imbalance**
-
-Fraudulent transactions represent approximately 0.13% of the complete dataset.
-
-**3. Chronological Performance**
-
-The chronological evaluation showed lower fraud recall than the initial random-split experiments.
-
-**4. Feature Limitations**
-
-The model uses a limited set of transaction features. Additional behavioural and historical transaction information could potentially improve detection.
-
-**5. Model Generalisation**
-
-Further validation on independent real-world transaction data would be required before considering practical deployment.
-
-**6. Demonstration Application**
-
-The Streamlit interface is an educational demonstration. It should not be used to make actual financial or banking decisions.
-
----
-
-## 🔮 13. Future Improvements
-
-Potential improvements include:
-
-- Further feature engineering using transaction history.
-- Probability-based fraud risk scoring.
-- Decision threshold optimisation.
-- Improved model evaluation on additional datasets.
-- Model monitoring and drift detection.
-- Enhanced Streamlit interface and visual reporting.
-- More robust preprocessing and prediction pipelines.
-
----
-
-## 👨‍💻 14. Author
-
-**Om Shete**
-
+⚠️ 11. Limitations and responsible use
+1. Synthetic data: PaySim is synthetic. Results do not establish performance on real-world banking transactions.
+2. Severe class imbalance: Fraud accounts for approximately 0.129% of the dataset.
+3. Missed fraud cases: Chronological XGBoost recall is 27.39%; most fraud cases in that test partition were not detected.
+4. Limited features: The model uses a small set of transaction attributes and does not incorporate richer customer histories or behavioural sequences.
+5. Generalisation: Independent validation on representative real-world data would be required before any operational use.
+6. Demonstration only: The Streamlit application is an educational portfolio project. It must not be used to approve, reject, block, or investigate actual financial transactions.
+🔭 12. Potential next steps
+- Engineer features from transaction histories and customer behaviour.
+- Evaluate probability calibration and decision thresholds.
+- Test on additional datasets and more realistic validation scenarios.
+- Investigate model monitoring and data drift.
+- Build a more robust, reproducible preprocessing and inference pipeline.
+These are possible future improvements, not features claimed to be implemented in the current version.
+👨‍💻 13. Author
+<div align="center">Om Shete
 MSc Artificial Intelligence & Data Science
 
-Interested in Machine Learning, Data Science and Data Engineering.
+Interested in Machine Learning, Data Science, and Data Engineering.
 
-[GitHub Profile](https://github.com/omshete)
+Repository: Financial-Transaction-Fraud-Detection
 
----
+Live application: financial-transaction-fraud-detection-ml.streamlit.app
+</div>🙏 14. References and acknowledgements
+- AMLGraphX-PaySim dataset — Hugging Face
+- Scikit-learn documentation
+- XGBoost documentation
+- Streamlit documentation
+<div align="center">Built with Python · Machine Learning · XGBoost · Streamlit
 
-## ⭐ 15. Acknowledgements
-
-- [PaySim Dataset](https://huggingface.co/datasets/LordNR/AMLGraphX-Paysim)
-- [Scikit-learn](https://scikit-learn.org/)
-- [XGBoost](https://xgboost.readthedocs.io/)
-- [Streamlit](https://streamlit.io/)
-
----
-
-<div align="center">
-
-### Built with Python, Machine Learning and Streamlit.
-
-**If you find this project interesting, consider giving the repository a ⭐**
-
+If you find this project useful, consider giving the repository a ⭐
 </div>
