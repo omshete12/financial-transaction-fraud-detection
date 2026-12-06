@@ -288,15 +288,6 @@ flowchart TD
 
 </div>
 
-### Application screenshot
-
-Add a screenshot of the deployed application to `images/streamlit-preview.png`, then the preview below will render:
-
-```markdown
-![Streamlit application preview](images/streamlit-preview.png)
-```
-
----
 
 ## 🧰 8. Technology stack
 
