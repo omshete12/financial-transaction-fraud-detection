@@ -317,8 +317,7 @@ Financial-Transaction-Fraud-Detection/
 ├── fraud_detection_model.pkl   # Saved XGBoost model
 ├── requirements.txt            # Python dependencies
 ├── README.md                   # Project documentation
-└── images/
-    └── streamlit-preview.png   # Optional application screenshot
+
 ```
 
 ---
